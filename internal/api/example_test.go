@@ -8,7 +8,7 @@ import (
 )
 
 func ExampleBucketQueryFromRequest() {
-	req, err := http.NewRequest(http.MethodGet, "/api/events/buckets?interval=1h&limit=50", nil)
+	req, err := http.NewRequest(http.MethodGet, "/api/events/buckets?interval=1h&from=2024-01-01T00:00:00Z&to=2024-01-02T00:00:00Z", nil)
 	if err != nil {
 		panic(err)
 	}
@@ -19,7 +19,7 @@ func ExampleBucketQueryFromRequest() {
 		return
 	}
 
-	fmt.Printf("interval: %s, limit: %d\n", q.Interval, q.Limit)
+	fmt.Printf("interval: %s\n", q.Interval)
 	// Output:
-	// interval: 1h0m0s, limit: 50
+	// interval: 1h0m0s
 }

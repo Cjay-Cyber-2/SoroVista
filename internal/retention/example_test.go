@@ -13,7 +13,7 @@ import (
 type dummyPruner struct{}
 
 func (dummyPruner) PruneEvents(_ context.Context, _ time.Time) (int64, error) {
-	return 10,
+	return 10, nil
 }
 
 func ExampleNew() {
